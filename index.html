@@ -177,6 +177,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .f.w{grid-column:1/-1}
 .fg.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 #dn.wide{width:min(860px,94vw)}
+#dhist{width:min(860px,94vw)}
 @media(max-width:640px){.fg.c3{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 .f textarea{min-height:70px;resize:vertical}
 .ft{display:flex;gap:8px;justify-content:flex-end}
@@ -347,6 +348,12 @@ body.locked .lg{display:grid}
 
 /* ===== Aba Usuários ===== */
 #dus{width:min(680px,94vw)}
+#dpw{width:min(380px,94vw)}#dpw h2,#dcfg h2{font-size:17px;margin:0 0 4px}#dpw .fg{margin:12px 0}
+#dcfg{width:min(580px,94vw)}#dcfg .cfb{border:1px solid var(--ln);border-radius:12px;padding:14px;margin-top:12px;background:var(--sf2)}#dcfg .cfb h3{margin:0 0 4px;font-size:14px}
+#cfR{margin-top:12px;font-size:13px}#cfR ul{margin:6px 0;padding-left:18px;color:var(--mu)}#cfR .cfn{max-height:150px;overflow:auto;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;background:var(--sf);margin:8px 0}
+.btn.gear{background:transparent;border-color:transparent;box-shadow:none;padding:6px 8px;color:var(--mu);display:inline-flex;align-items:center;line-height:0}
+.btn.gear:hover{background:transparent;color:var(--tx)}
+.btn.gear svg{width:20px;height:20px}
 #dus h2{font-size:17px;margin:0 0 4px}
 #dus .fg{margin:12px 0}
 #dus .f small{display:block;color:var(--mu);font-size:12px;margin-top:3px}
@@ -530,7 +537,7 @@ window.claude={async use(name){
 RB.stopPoll=()=>{reset();window.RBloading=false};
 
 /* indicador de sincronização */
-const LBL={saved:['ok','Sincronizado'],saving:['sv','Salvando…'],error:['er','Erro ao salvar, tentando de novo'],local:['er','Sem conexão']};
+const LBL={saved:['ok','Online'],saving:['sv','Salvando…'],error:['er','Erro ao salvar, tentando de novo'],local:['er','Sem conexão']};
 window.rbConn=function(s){
   const el=document.getElementById('rbConn');if(!el)return;
   const c=LBL[s]||LBL.saved;el.className=c[0];el.innerHTML='<i></i><b>'+c[1]+'</b>';
@@ -594,6 +601,7 @@ document.documentElement.setAttribute('data-theme',t);document.body.classList.ad
     <div class="ft" style="flex-wrap:wrap"><button type="button" class="btn" data-a="empdnclose">Fechar</button><button type="button" class="btn" data-a="empwpp">WhatsApp</button><button type="button" class="btn" data-a="empcopy">Copiar</button><button type="button" class="btn p" id="dnOpen" data-a="empdnopen">Abrir cadastro</button></div></div></dialog>
 <dialog id="dfoto"><h2 id="dfT" style="font-size:17px;margin:0 0 4px"></h2><p id="dfS" style="margin:0;font-size:13px;color:var(--mu)"></p><img id="dfI" alt="" style="max-width:100%;max-height:60vh;display:block;margin:12px auto;border-radius:8px;background:var(--sf2)"><div class="f" id="dfR" hidden><label for="dfM">Motivo da recusa (opcional)</label><input id="dfM" maxlength="120" placeholder="Ex.: foto cortada, ilegível"></div><div class="ft"><button type="button" class="btn" data-a="fotoclose">Fechar</button><span id="dfA" style="display:flex;gap:8px"></span></div></dialog>
 <dialog id="dxl"><h2 style="font-size:17px;margin:0 0 4px">Gerar relatório em Excel</h2><p style="margin:0;color:var(--mu);font-size:13px">Escolha o que entra no relatório.</p><div id="dxlb"></div><div class="ft"><button type="button" class="btn" id="dxlc">Cancelar</button><button type="button" class="btn p" id="dxlg">Gerar relatório</button></div></dialog>
+<dialog id="dhist"><div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap"><div><h2 id="dhT" style="font-size:17px;margin:0 0 2px">Histórico</h2><p id="dhS" style="margin:0;font-size:13px;color:var(--mu)"></p></div><button type="button" class="btn p" data-a="histnovo">+ Adicionar</button></div><div id="dhB" style="margin-top:12px"></div><div class="ft" style="margin-top:12px"><button type="button" class="btn" data-a="histclose">Fechar</button></div></dialog>
 <dialog id="dc"><p id="dm" style="margin-top:0"></p><div class="ft"><button class="btn" id="cn" type="button">Cancelar</button><button class="btn d" id="cy" type="button">Excluir</button></div></dialog>
 <div id="login" class="lg" role="dialog" aria-modal="true" aria-labelledby="lgT">
   <div class="lg-side">
@@ -626,6 +634,11 @@ document.documentElement.setAttribute('data-theme',t);document.body.classList.ad
     </form>
   </div>
 </div>
+<dialog id="dpw"><form id="pwForm" method="dialog" novalidate><h2>Configuração</h2><p style="margin:0;color:var(--mu);font-size:13px">Digite a senha para continuar.</p><div class="fg"><div class="f"><label for="pwI">Senha</label><input id="pwI" type="password" autocomplete="off" spellcheck="false"></div></div><div id="pwE" class="note" style="color:var(--bd);margin-bottom:10px" hidden>Senha incorreta.</div><div class="ft"><button type="button" class="btn" id="pwX">Cancelar</button><button type="submit" class="btn p">Entrar</button></div></form></dialog>
+<dialog id="dcfg"><h2>Configuração</h2><p style="margin:0;color:var(--mu);font-size:13px">Ferramentas de administração do painel.</p>
+  <div class="cfb"><h3>Importar funcionários</h3><p style="margin:0 0 10px;color:var(--mu);font-size:13px">Envie uma planilha Excel (.xlsx) no mesmo modelo do cadastro de funcionários. Só entram os funcionários novos; quem já está cadastrado (mesmo CPF ou nome) é ignorado.</p>
+  <button type="button" class="btn p" data-a="cfimport">Importar</button><input type="file" id="cfF" accept=".xlsx,.xls,.xml" hidden><div id="cfR"></div></div>
+  <div class="ft" style="margin-top:14px"><button type="button" class="btn" data-a="cfclose">Fechar</button></div></dialog>
 <dialog id="dus"><h2 id="usT">Novo usuário</h2><form id="usForm" method="dialog" novalidate>
   <div class="fg">
     <div class="f"><label for="usL">Usuário (login) *</label><input id="usL" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30"><small>3 a 30 caracteres: letras, números, ponto, hífen ou _</small></div>
@@ -670,9 +683,9 @@ const addM=(s,n)=>{const d=new Date(P(s));d.setUTCMonth(d.getUTCMonth()+n);retur
 const fmt=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'—';
 const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const uid=()=>Math.random().toString(36).slice(2,10);
-const KEYS=['func','ferias','ponto','vagas','cand','aval','trein','adiant13','epis','estq','mov','compras','docs','planos','asos','fotos','cfg'];
-const DEPS=['Operações','Comercial','Financeiro','Tecnologia','RH','Logística','Administrativo'];
-const CONTR=['CLT','PJ','Estágio','Aprendiz','Temporário'];
+const KEYS=['func','ferias','ponto','vagas','cand','aval','trein','adiant13','epis','estq','mov','compras','docs','planos','asos','fotos','hist','cfg'];
+const DEPS=['Operacional','Comercial','Financeiro','Tecnologia','RH','Logistica Reversa','Gestao','GCE','Compras','Faturamento','Frota','Administrativo'];
+const CONTR=['CLT','PJ','Estagio','Aprendiz','Temporario'];
 const SFUNC=['Ativo','Férias','Afastado','Desligado'];
 const MOT=['Sem justa causa','Pedido de demissão','Justa causa','Acordo (art. 484-A)','Fim de contrato','Sinistro'];
 const EPIS=['Capacete','Botina de segurança','Luvas de proteção','Óculos de proteção','Protetor auricular','Colete refletivo','Cinto de segurança','Máscara respiratória','Uniforme','Outro'];
@@ -826,7 +839,7 @@ function sample(){
     if(/Motorista/.test(f.cargo||'')){const r=rng(),v=r<.1?o(-ri(5,80)):r<.25?o(ri(1,30)):o(ri(40,900));docs.push({id:uid(),func:f.id,tipo:'CNH',ref:'Categoria '+pk(['D','E']),emissao:addD(v,-1825),validade:v,arq:'',obs:''})}
   });
   enrichSample(func);const asos=asosRicos(func);enrichMisc(estq,epis,cand,docs,func);
-  return {func,ferias,ponto,vagas,cand,aval,trein,adiant13:func.filter(f=>f.status!=='Desligado'&&f.contrato==='CLT').filter((f,i)=>i%5===1).slice(0,8).map((f,i)=>({id:uid(),func:f.id,data:addD(T,-(2+i*3))})),epis,estq,mov,compras,docs,planos:derivePlanosRico(func),asos,fotos:[],cfg:{encargos:27.8,provisao:19.44}};
+  return {func,ferias,ponto,vagas,cand,aval,trein,adiant13:func.filter(f=>f.status!=='Desligado'&&f.contrato==='CLT').filter((f,i)=>i%5===1).slice(0,8).map((f,i)=>({id:uid(),func:f.id,data:addD(T,-(2+i*3))})),epis,estq,mov,compras,docs,planos:derivePlanosRico(func),asos,fotos:[],hist:[],cfg:{encargos:27.8,provisao:19.44}};
 }
 /* planos e ASO: registros próprios; na primeira carga nascem do cadastro atual dos funcionários */
 const derivePlanos=L=>L.filter(f=>f.status!=='Desligado'&&f.plano==='Sim').map(f=>({id:'pl-'+f.id,func:f.id,tipo:'Saúde',plano:'',dependentes:f.planoDep==='Sim'?1:0,nomesDep:''}));
@@ -942,7 +955,7 @@ async function flush(){
   saving=false;if(dirty.size)tmr=setTimeout(flush,failed?8000:300);
 }
 function resetData(){
-  S={func:[],ferias:[],ponto:[],vagas:[],cand:[],aval:[],trein:[],adiant13:[],epis:[],estq:[],mov:[],compras:[],docs:[],planos:[],asos:[],fotos:[],cfg:{encargos:27.8,provisao:19.44}};
+  S={func:[],ferias:[],ponto:[],vagas:[],cand:[],aval:[],trein:[],adiant13:[],epis:[],estq:[],mov:[],compras:[],docs:[],planos:[],asos:[],fotos:[],hist:[],cfg:{encargos:27.8,provisao:19.44}};
   stored={};dirty.clear();touched=false;ready=false;db=null;saving=false;clearTimeout(tmr);
   for(const k in IMGS)delete IMGS[k];
 }
@@ -1019,27 +1032,51 @@ const eqSit=it=>{const s=saldo(it.id);return s<=0?'Zerado':s<(+it.minimo||0)?'Ab
 const eqCls={Normal:'ok','Abaixo do mínimo':'wa',Zerado:'bd'};
 const optI=()=>(S.estq||[]).slice().sort((a,b)=>itemName(a).localeCompare(itemName(b),'pt-BR')).map(i=>[i.id,itemName(i)+(i.ca?' · CA '+i.ca:'')]);
 const optFB=()=>[['','Selecione']].concat(optF());
+
+/* ---------- histórico funcional (cargo, salário, carga horária, plano de saúde, unidade, advertências) ---------- */
+const HTIPOS=['Alteração de cargo','Alteração de salário','Alteração de carga horária','Entrada no plano de saúde','Saída do plano de saúde','Troca de unidade','Advertência','Falta','Outro'];
+const HCFG={
+  'Alteração de cargo':{a:'Cargo anterior',b:'Novo cargo',cur:f=>f.cargo||''},
+  'Alteração de salário':{a:'Salário anterior (R$)',b:'Novo salário (R$)',num:1,cur:f=>f.salario||''},
+  'Alteração de carga horária':{a:'Carga horária anterior',b:'Nova carga horária',ph:'Ex.: 08:00 às 17:00 ou 44h semanais',cur:f=>(f.horEntrada||f.horSaida)?(f.horEntrada||'—')+' às '+(f.horSaida||'—'):''},
+  'Entrada no plano de saúde':{b:'Plano',ph:'Ex.: Hapvida, Unimed'},
+  'Saída do plano de saúde':{a:'Plano',ph:'Ex.: Hapvida, Unimed',cur:f=>{const p=(S.planos||[]).find(x=>x.func===f.id);return p?p.plano||'':''}},
+  'Troca de unidade':{a:'Unidade anterior',b:'Nova unidade',cur:f=>f.unidade||''},
+  'Advertência':{adv:1},
+  'Falta':{},
+  'Outro':{a:'Anterior',b:'Novo'}
+};
+const HCLS={'Advertência':'bd','Falta':'wa','Alteração de salário':'ok','Alteração de cargo':'in','Alteração de carga horária':'in','Troca de unidade':'wa','Entrada no plano de saúde':'ok','Saída do plano de saúde':'mu','Outro':'mu'};
+const hList=id=>(S.hist||[]).filter(h=>h.func===id).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+const hVal=(h,v)=>{if(v===undefined||v===null||v==='')return '';return h.tipo==='Alteração de salário'&&!isNaN(parseFloat(v))?brl(v):String(v)};
+const hDet=h=>{
+  if(h.tipo==='Advertência')return h.adv?'Advertência '+h.adv.toLowerCase():'';
+  if(h.tipo==='Falta')return 'Falta registrada';
+  const a=hVal(h,h.de),b=hVal(h,h.para);
+  return a&&b?a+' → '+b:b?b:a?a:'';
+};
 const E={
  func:{nome:'Funcionário',f:[
   {k:'nome',l:'Nome completo',req:1},
-  {k:'genero',l:'Gênero',t:'sel',o:[['','Selecione'],'Masculino','Feminino']},{k:'nasc',l:'Data de nascimento',t:'date'},
+  {k:'genero',l:'Gênero',t:'sel',o:['Masculino','Feminino']},{k:'racaCor',l:'Raça/cor',t:'sel',blank:1,o:['Indigena','Branca','Preta','Amarela','Parda']},{k:'nasc',l:'Data de nascimento',t:'date'},
   {k:'endereco',l:'Endereço'},{k:'numero',l:'Número'},{k:'cep',l:'CEP'},{k:'bairro',l:'Bairro'},{k:'cidade',l:'Cidade'},
   {k:'cpf',l:'CPF'},{k:'cnh',l:'CNH'},{k:'ctps',l:'CTPS'},{k:'pis',l:'PIS'},{k:'titulo',l:'Título de eleitor'},
   {k:'pai',l:'Nome do pai'},{k:'mae',l:'Nome da mãe'},
-  {k:'escolaridade',l:'Escolaridade',t:'sel',o:[['','Selecione'],'Fundamental incompleto','Fundamental completo','Médio incompleto','Médio completo','Superior incompleto','Superior completo','Pós-graduação','Mestrado','Doutorado']},
-  {k:'estCivil',l:'Estado civil',t:'sel',o:[['','Selecione'],'Solteiro(a)','Casado(a)','União estável','Separado(a)','Divorciado(a)','Viúvo(a)']},
-  {k:'cargo',l:'Cargo',req:1},{k:'depto',l:'Departamento',t:'sel',o:DEPS,req:1},
-  {k:'unidade',l:'Unidade',t:'sel',o:[['','Selecione'],'Matriz','Frota','CWB','JOI','POA','MDZ','GRU','Foods']},{k:'horEntrada',l:'Horário de entrada',t:'time'},{k:'horSaida',l:'Horário de saída',t:'time'},
+  {k:'escolaridade',l:'Escolaridade',t:'sel',o:['Fundamental incompleto','Fundamental completo','Medio incompleto','Medio completo','Superior incompleto','Superior completo','Pos-graduacao','Mestrado','Doutorado']},
+  {k:'estCivil',l:'Estado civil',t:'sel',o:['Solteiro(a)','Casado(a)','Uniao estavel','Separado(a)','Divorciado(a)','Viuvo(a)']},
+  {k:'cargo',l:'Cargo',req:1},{k:'cbo',l:'CBO'},{k:'depto',l:'Departamento',t:'sel',o:DEPS,req:1},
+  {k:'unidade',l:'Unidade',t:'sel',o:['Matriz','Frota','CWB','JOI','POA','MDZ','GRU','Foods']},{k:'horEntrada',l:'Horário de entrada',t:'time'},{k:'intSaida',l:'Intervalo saída',t:'time'},{k:'intRetorno',l:'Intervalo retorno',t:'time'},{k:'horSaida',l:'Horário de saída',t:'time'},
   {k:'gestor',l:'Gestor direto',t:'sel',o:optG},{k:'contrato',l:'Tipo de contrato',t:'sel',o:CONTR},
   {k:'admissao',l:'Data de admissão',t:'date',req:1},
   {k:'salario',l:'Salário bruto (R$)',t:'num',req:1},{k:'matricula',l:'Matrícula'},
-  {k:'dependentes',l:'Dependentes (IRRF)',t:'num'},{k:'pensao',l:'Pensão alimentícia',t:'sel',o:['Não','Sim']},
+  {k:'banco',l:'Banco'},{k:'agencia',l:'Agência'},{k:'conta',l:'Conta'},{k:'tipoConta',l:'Tipo de conta',t:'sel',o:['Corrente','Salario','Poupanca']},{k:'aposentado',l:'Aposentado',t:'sel',o:['Nao','Sim']},
+  {k:'dependentes',l:'Dependentes (IRRF)',t:'num'},{k:'pensao',l:'Pensão alimentícia',t:'sel',o:['Nao','Sim']},
   {k:'email',l:'E-mail',t:'email'},{k:'tel',l:'Telefone'},
   {k:'emerg1',l:'Contato de emergência 1 (nome e telefone)'},{k:'emerg2',l:'Contato de emergência 2 (nome e telefone)'},
-  {k:'expFim',l:'Fim do contrato de experiência',t:'date'},{k:'tempoContrato',l:'Tempo de contrato',t:'sel',o:[['','Selecione'],'Prazo determinado','Prazo indeterminado']},{k:'asoVenc',l:'Vencimento do ASO',t:'date'},
+  {k:'expFim',l:'Fim do contrato de experiência 45',t:'date'},{k:'expFim90',l:'Fim do contrato de experiência 90',t:'date'},{k:'tempoContrato',l:'Tempo de contrato',t:'sel',o:['Prazo determinado','Prazo indeterminado']},{k:'asoVenc',l:'Vencimento do ASO',t:'date'},
   {k:'vt',l:'Vale-transporte',t:'multi',o:['Urbs','Metro Card','VEM','Triar','Passe Bus','Tri POA','Teu Bilhete']},{k:'vtQtd',l:'Quantidade de VT diário',t:'num'},
-  {k:'alim',l:'Alimentação ou refeição',t:'sel',o:['Nenhum','Vale-alimentação','Vale-refeição','Flash','Flex']},
-  {k:'plano',l:'Plano de saúde',t:'sel',o:['Não','Sim']},{k:'planoDep',l:'Dependentes plano saúde',t:'sel',o:['Não','Sim']},{k:'pcd',l:'PCD',t:'sel',o:['Não','Sim']},{k:'pcdCid',l:'CID (PCD)'},
+  {k:'alim',l:'Alimentação ou refeição',t:'sel',o:['Nenhum','Vale-alimentacao','Vale-refeicao','Flash','Flex']},
+  {k:'plano',l:'Plano de saúde',t:'sel',o:['Nao','Sim']},{k:'planoDep',l:'Dependentes plano saúde',t:'sel',o:['Nao','Sim']},{k:'pcd',l:'PCD',t:'sel',o:['Não','Sim']},{k:'pcdCid',l:'CID (PCD)'},
   {k:'obs',l:'Observações',t:'area',w:1}]},
  ferias:{nome:'Solicitação',f:[
   {k:'func',l:'Funcionário',t:'sel',o:optF,req:1},{k:'tipo',l:'Tipo',t:'sel',o:['Férias','Declaração médica','Licença maternidade/paternidade','Atestado','Acidente de trabalho','Abono','Outro']},{k:'cid',l:'CID (opcional)'},
@@ -1096,6 +1133,11 @@ const E={
   {k:'exame',l:'Exame',t:'sel',o:[['','Selecione'],'Acuidade Visual','Eletrocardiograma - ECG','Eletroencefalograma','Exame Audiométrico','Exame Clínico','Glicose']},
   {k:'data',l:'Data do exame',t:'date',req:1},{k:'period',l:'Periodicidade',t:'sel',o:[['6','6 meses'],['12','12 meses'],['24','24 meses'],['36','36 meses'],['60','60 meses']]},
   {k:'obs',l:'Observações',t:'area',w:1}]},
+ hist:{nome:'Histórico do funcionário',ttl:['Adicionar ao histórico','Editar histórico'],f:[
+  {k:'func',l:'Funcionário',t:'sel',o:optF,req:1},{k:'tipo',l:'Tipo de registro',t:'sel',o:HTIPOS,req:1},{k:'data',l:'Data',t:'date',req:1},
+  {k:'de',l:'Anterior'},{k:'para',l:'Novo'},
+  {k:'adv',l:'Tipo de advertência',t:'sel',o:['Verbal','Escrita','Suspensão']},
+  {k:'obs',l:'Motivo / observações',t:'area',w:1}]},
  trein:{nome:'Treinamento',f:[
   {k:'func',l:'Funcionário',t:'sel',o:optF,req:1},{k:'curso',l:'Curso',req:1},{k:'tipo',l:'Tipo',t:'sel',o:['Obrigatório','Técnico','Comportamental','Integração']},
   {k:'carga',l:'Carga horária (h)',t:'num'},{k:'conclusao',l:'Data de conclusão',t:'date'},{k:'validade',l:'Validade do certificado',t:'date'},
@@ -1106,14 +1148,17 @@ function openForm(key,id,pre){
   const e=E[key],cur=id?S[key].find(x=>x.id===id):null;editing={key,id};
   if(['entrada','saida','ajuste'].includes(key)&&!(S.estq||[]).length){toast('Cadastre primeiro um item de estoque.');return}
   const def={func:{status:'Ativo',contrato:'CLT',admissao:T,dependentes:0,vt:'Não',alim:'Nenhum',plano:'Não',planoDep:'Não',pcd:'Não',pensao:'Não',aviso:'Indenizado',motivoDeslig:''},ferias:{tipo:'Férias',status:'Pendente'},ponto:{data:T,tipo:'Hora extra 50%'},
-    vagas:{abertura:T,status:'Aberta',qtd:1,contrato:'CLT'},cand:{etapa:'Triagem',origem:'LinkedIn'},aval:{ciclo:T.slice(0,4)+'-S'+(+T.slice(5,7)<=6?1:2),potencial:'Médio'},trein:{tipo:'Obrigatório',status:'Agendado'},adiant13:{data:T},planos:{tipo:'Saúde',plano:'Hapvida',dependentes:0,dataInclusao:T},asos:{tipo:'Periódico',data:T,period:'12'},epis:{status:'Em uso',entrega:T,qtd:1},estq:{un:'Unidade',minimo:0},compras:{tipo:'Vale-transporte',comp:T.slice(0,7),data:T,status:'Pago'},docs:{tipo:'Contrato de trabalho'},entrada:{data:T,motivo:'Compra',qtd:1},saida:{data:T,motivo:'Entrega a funcionário',qtd:1},ajuste:{data:T},deslig:{motivoDeslig:'Sem justa causa',aviso:'Indenizado',exclPlano:'Não',desligamento:T,...(fById(UI.rf)&&fById(UI.rf).status!=='Desligado'?{func:UI.rf}:{})}}[key];
+    vagas:{abertura:T,status:'Aberta',qtd:1,contrato:'CLT'},cand:{etapa:'Triagem',origem:'LinkedIn'},aval:{ciclo:T.slice(0,4)+'-S'+(+T.slice(5,7)<=6?1:2),potencial:'Médio'},trein:{tipo:'Obrigatório',status:'Agendado'},adiant13:{data:T},hist:{data:T,tipo:'Alteração de cargo'},planos:{tipo:'Saúde',plano:'Hapvida',dependentes:0,dataInclusao:T},asos:{tipo:'Periódico',data:T,period:'12'},epis:{status:'Em uso',entrega:T,qtd:1},estq:{un:'Unidade',minimo:0},compras:{tipo:'Vale-transporte',comp:T.slice(0,7),data:T,status:'Pago'},docs:{tipo:'Contrato de trabalho'},entrada:{data:T,motivo:'Compra',qtd:1},saida:{data:T,motivo:'Entrega a funcionário',qtd:1},ajuste:{data:T},deslig:{motivoDeslig:'Sem justa causa',aviso:'Indenizado',exclPlano:'Não',desligamento:T,...(fById(UI.rf)&&fById(UI.rf).status!=='Desligado'?{func:UI.rf}:{})}}[key];
   const v=cur||Object.assign({},def,pre||{});
   $('#dt').textContent=e.ttl?e.ttl[cur?1:0]:['entrada','saida','ajuste'].includes(key)?e.nome:(cur?'Editar ':'Novo ')+e.nome.toLowerCase();
   $('#dfg').innerHTML=e.f.filter(c=>!(c.nv&&cur)).map(c=>{
     const val=v[c.k]??'',id='ff-'+c.k;let inp;
     if(c.t==='sel'){const o=(typeof c.o==='function'?c.o():c.o).map(x=>Array.isArray(x)?x:[x,x]);
-      if(val&&!o.some(x=>x[0]===val))o.push([val,key==='func'||c.k==='func'||c.k==='gestor'?nm(val):val]);
-      inp='<select id="'+id+'">'+o.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===val?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>'}
+      let sv=val;
+      if(sv&&!o.some(x=>x[0]===sv)){
+        const nz=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase(),h=o.find(x=>nz(x[0])===nz(sv));
+        if(h)sv=h[0];else o.push([sv,c.k==='func'||c.k==='gestor'?nm(sv):sv])}
+      inp='<select id="'+id+'">'+(c.blank&&!sv?'<option value="" selected hidden></option>':'')+o.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===sv?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>'}
     else if(c.t==='multi'){const sel=String(val||'').split(',').map(x=>x.trim()).filter(x=>x&&x!=='Não'),o=c.o.slice();sel.forEach(x=>{if(!o.includes(x))o.push(x)});
       inp='<div id="'+id+'" class="mchk">'+o.map(x=>'<label><input type="checkbox" value="'+esc(x)+'"'+(sel.includes(x)?' checked':'')+'> '+esc(x)+'</label>').join('')+'</div>'}
     else if(c.t==='area')inp='<textarea id="'+id+'">'+esc(val)+'</textarea>';
@@ -1129,6 +1174,8 @@ function openForm(key,id,pre){
     mk('cnh',v=>v.replace(/\D/g,'').slice(0,11),11,'Somente números');
     const pc=$('#ff-pcd'),pci=$('#ff-pcdCid');
     if(pc&&pci){const sy=()=>{const on=pc.value==='Sim';pci.disabled=!on;if(!on)pci.value=''};pc.addEventListener('change',sy);sy()}
+    const ad=$('#ff-admissao'),e45=$('#ff-expFim'),e90=$('#ff-expFim90');
+    if(ad&&e45&&e90){const okd=v=>/^\d{4}-\d{2}-\d{2}$/.test(v),au=()=>{if(okd(ad.value)){e45.value=addD(ad.value,45);e90.value=addD(ad.value,90)}};ad.addEventListener('change',au);ad.addEventListener('input',au);if(!cur&&!e45.value&&!e90.value)au()}
   }
   if(['entrada','saida','ajuste'].includes(key)){
     const it=$('#ff-item'),lb=document.querySelector('label[for="ff-item"]');
@@ -1145,6 +1192,23 @@ function openForm(key,id,pre){
     ex.addEventListener('change',fill);fill();
   }
   if(key==='epis'&&cur&&cur.mov)['func','epi','qtd','entrega'].forEach(k=>{const el=$('#ff-'+k);if(el)el.disabled=true});
+  if(key==='hist'){
+    const tp=$('#ff-tipo'),fn=$('#ff-func'),de=$('#ff-de'),pa=$('#ff-para'),ad=$('#ff-adv');
+    const box=el=>el.closest('.f');let auto='';
+    const sync=(initial)=>{
+      const c=HCFG[tp.value]||{},fo=fById(fn.value);
+      const ld=box(de).querySelector('label'),lp=box(pa).querySelector('label');
+      ld.textContent=c.a||'Anterior';lp.textContent=c.b||'Novo';
+      box(de).hidden=!!c.adv||!c.a;box(pa).hidden=!!c.adv||!c.b;box(ad).hidden=!c.adv;
+      de.type=c.num?'number':'text';pa.type=c.num?'number':'text';if(c.num){de.step='any';pa.step='any'}
+      de.placeholder=pa.placeholder=c.ph||'';
+      if(c.adv){de.value='';pa.value=''}else{ad.value=ad.value||'Verbal'}
+      if(!c.a)de.value='';if(!c.b)pa.value='';
+      /* sugere o valor atual do cadastro como "anterior" (só em registro novo e se estiver vazio ou ainda for a sugestão) */
+      if(!cur&&c.cur&&fo&&(!de.value||de.value===auto)){auto=String(c.cur(fo));de.value=auto}
+    };
+    tp.addEventListener('change',()=>{auto='';if(!cur)de.value='';sync()});fn.addEventListener('change',()=>{if(!cur&&de.value===auto)de.value='';auto='';sync()});sync();
+  }
   $('#dn').showModal();
 }
 $('#dx').onclick=()=>{$('#dn').close();needRender()};
@@ -1154,6 +1218,12 @@ $('#df').addEventListener('submit',ev=>{
   if(key==='ferias'&&r.fim<r.inicio){toast('A data final precisa ser igual ou posterior ao início.');return}
   if(key==='ferias'){r.cid=(r.cid||'').trim()}
   if(key==='func'&&r.pcd!=='Sim')r.pcdCid='';
+  if(key==='hist'){
+    const c=HCFG[r.tipo]||{};
+    if(c.adv){r.de='';r.para=''}else{r.adv='';if(!c.a)r.de='';if(!c.b)r.para=''}
+    r.de=String(r.de??'').trim();r.para=String(r.para??'').trim();r.obs=(r.obs||'').trim();
+    if(!fById(r.func)){toast('Selecione o funcionário.');return}
+  }
   if(key==='deslig'){
     const f=fById(r.func);if(!f)return;
     Object.assign(f,{status:'Desligado',desligamento:r.desligamento,motivoDeslig:r.motivoDeslig,aviso:r.aviso,verbaResc:r.verba,fgtsResc:r.fgtsResc,dataPgto:r.dataPgto,exclPlano:r.exclPlano});
@@ -1196,7 +1266,7 @@ $('#df').addEventListener('submit',ev=>{
   if(key==='func'&&!id)Object.assign(r,{status:'Ativo',desligamento:'',motivoDeslig:'',aviso:'Indenizado'});
   if(id){const i=S[key].findIndex(x=>x.id===id);S[key][i]={...S[key][i],...r}}else{r.id=uid();S[key].unshift(r)}
   if(key==='planos'||key==='asos'){r.dependentes=r.dependentes||0;if(oldF&&oldF!==r.func)syncSaude(oldF);syncSaude(r.func)}
-  $('#dn').close();persist(key);render();toast('Salvo');
+  $('#dn').close();persist(key);render();toast('Salvo');if(key==='hist')histRefresh();
 });
 function del(key,id){
   const x=S[key].find(y=>y.id===id);
@@ -1207,7 +1277,7 @@ function del(key,id){
   $('#dc').showModal();
   $('#cy').onclick=()=>{$('#dc').close();S[key]=S[key].filter(y=>y.id!==id);if(key==='vagas')S.cand=S.cand.filter(c=>c.vaga!==id);
     if(key==='epis'){S.mov=(S.mov||[]).filter(m=>m.epi!==id);persist('mov')}
-    if(key==='mov'&&x.epi){S.epis=(S.epis||[]).filter(y=>y.id!==x.epi);persist('epis')}if(key==='planos'||key==='asos')syncSaude(x.func);persist(key);render();toast('Excluído')};
+    if(key==='mov'&&x.epi){S.epis=(S.epis||[]).filter(y=>y.id!==x.epi);persist('epis')}if(key==='planos'||key==='asos')syncSaude(x.func);persist(key);render();toast('Excluído');if(key==='hist')histRefresh()};
 }
 $('#cn').onclick=()=>$('#dc').close();
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
@@ -1254,6 +1324,12 @@ function render(){
   if(!ready&&(db||window.RBloading))return;
   if(!S.fotos)S.fotos=[];
   S.func.forEach(f=>{if(!f.fotoId&&!f.fotoRm&&/^f\d+$/.test(f.id))f.fotoId='demo:'+f.id});
+  /* fim da experiência: o Tempo de contrato passa sozinho para Prazo indeterminado (some o prazo determinado) */
+  if(db&&ready&&stored.func&&window.canTab&&window.canTab('pessoas')){
+    let ch=false;
+    S.func.forEach(f=>{if(f.status!=='Desligado'&&(f.expFim90||f.expFim)&&(f.expFim90||f.expFim)<T&&f.tempoContrato!=='Prazo indeterminado'&&!['Estágio','Aprendiz','Temporário'].includes(f.contrato)){f.tempoContrato='Prazo indeterminado';ch=true}});
+    if(ch)persist('func');
+  }
   (S.ferias||[]).forEach(v=>{if(v.tipo==='Licença médica')v.tipo='Declaração médica'});
   const btn=id=>{const t=TABS.find(x=>x[0]===id);if(!t)return '';const b=badge(id);return '<button data-a="tab" data-id="'+id+'" title="'+t[1]+'"'+(id===cur?' class="on" aria-current="page"':'')+'>'+(SB_ICONS[id]||'')+'<span class="lb">'+t[1]+'</span>'+(b?'<span class="bg">'+b+'</span>':'')+'</button>'};
   const shown=new Set(),ok=id=>!window.canTab||window.canTab(id);
@@ -1275,16 +1351,16 @@ function alerts(){
   const A=[],add=(sev,cat,d,txt,sub,tab)=>A.push({sev,cat,d,txt,sub,tab});
   live().forEach(f=>{
     {const av=asoVF(f);if(av){const d=dd(T,av);if(d<0)add('bd','aso',d,'ASO vencido: '+f.nome,'Venceu em '+fmt(av)+'. Agende o exame periódico.','saude');else if(d<=30)add('wa','aso30',d,'ASO vence em '+d+' dia'+(d===1?'':'s')+': '+f.nome,fmt(av),'saude')}}
-    if(f.expFim){const d=dd(T,f.expFim);if(d>=0&&d<=30)add(d<=7?'bd':'wa',d<=7?'exp7':'exp30',d,'Experiência termina em '+d+' dia'+(d===1?'':'s')+': '+f.nome,'Definir efetivação até '+fmt(f.expFim),'pessoas')}
+    const ep=expProx(f);if(ep){const d=dd(T,ep);if(d>=0&&d<=30)add(d<=7?'bd':'wa',d<=7?'exp7':'exp30',d,'Experiência termina em '+d+' dia'+(d===1?'':'s')+': '+f.nome,'Definir efetivação até '+fmt(ep),'pessoas')}
     if(f.admissao){
       const dias=dd(f.admissao,T),a1=addY(f.admissao,1);
       if(addM(f.admissao,11)<=T&&!S.ferias.some(v=>v.func===f.id&&v.tipo==='Férias'&&v.status!=='Recusada'))add('wa','m11',dd(addM(f.admissao,11),T),f.nome+' completou 11 meses de admissão','Admitido em '+fmt(f.admissao)+'. Aviso permanece até as férias serem lançadas.','pessoas');
-      if(f.expFim){
+      if(f.expFim||f.expFim90){
         if(dias>=45&&!f.tempoContrato)add('wa','d45',dias-45,f.nome+' completou 45 dias de admissão','Admitido em '+fmt(f.admissao)+'. Aviso permanece até definir o Tempo de contrato no cadastro.','pessoas');
         if(dias>=85&&f.tempoContrato!=='Prazo indeterminado')add('wa','d85',dias-85,f.nome+' completou 85 dias de admissão','Admitido em '+fmt(f.admissao)+'. Aviso permanece até o Tempo de contrato ser Prazo indeterminado.','pessoas');
       }
     }
-    if(f.expFim){const dp=dd(f.expFim,T);if(dp>=1&&dp<=3&&f.plano!=='Sim')add('wa','plano',dp,'Plano de saúde: experiência encerrada, verificar inclusão de '+f.nome,'Experiência terminou em '+fmt(f.expFim)+'.','saude')}
+    const ef=f.expFim90||f.expFim;if(ef){const dp=dd(ef,T);if(dp>=1&&dp<=3&&f.plano!=='Sim')add('wa','plano',dp,'Plano de saúde: experiência encerrada, verificar inclusão de '+f.nome,'Experiência terminou em '+fmt(ef)+'.','saude')}
     const fi=feriasInfo(f);if(fi&&fi.pend>0){if(fi.dias<0)add('bd','dobro',fi.dias,'Férias em dobro: '+f.nome,'Prazo para conceder venceu em '+fmt(fi.limite),'ausencias');else if(fi.dias<=90)add('wa','fer90',fi.dias,'Conceder férias até '+fmt(fi.limite)+': '+f.nome,fi.dias+' dias restantes no período concessivo','ausencias')}
   });
   S.func.filter(f=>f.status==='Desligado'&&f.exclPlano==='Não').forEach(f=>add('wa','segvida',f.desligamento?-dd(f.desligamento,T):0,'Excluir seguro de vida: '+f.nome,'Desligado em '+fmt(f.desligamento)+'. Exclusão do seguro de vida ainda não registrada.','rescisao'));
@@ -1338,13 +1414,14 @@ function fichaHtml(f){
   const ep=(S.epis||[]).filter(e=>e.func===f.id).sort((a,b)=>(b.entrega||'').localeCompare(a.entrega||''));
   const dc=(S.docs||[]).filter(d=>d.func===f.id);
   const fi=feriasInfo(f),asoS=asoSt(f);
+  const hs=hList(f.id),nAdv=hs.filter(h=>h.tipo==='Advertência').length;
   /* cabeçalho */
   const hdr='<div class="card" style="margin-bottom:12px"><div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between"><div style="display:flex;gap:14px;align-items:center">'+avFunc(f,'l')+'<div><h3 style="margin:0;font-size:18px">'+esc(f.nome)+'</h3><small>'+esc(f.cargo||'—')+' · '+esc(f.depto||'—')+(f.unidade?' · '+esc(f.unidade):'')+'</small></div></div>'+pill(f.status||'—')+'</div>'
     +'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px 16px;margin-top:14px">'
     +fact('Contrato',esc(f.contrato||'—'))+fact('Admissão',fmt(f.admissao))+fact('Gestor direto',gest?esc(gest.nome):'—')
-    +((f.horEntrada||f.horSaida)?fact('Horário',esc(f.horEntrada||'—')+' às '+esc(f.horSaida||'—')):'')
+    +((f.horEntrada||f.horSaida)?fact('Horário',esc(f.horEntrada||'—')+' às '+esc(f.horSaida||'—')+((f.intSaida||f.intRetorno)?'<small style="display:block">Intervalo: '+esc(f.intSaida||'—')+' às '+esc(f.intRetorno||'—')+'</small>':'')):'')
     +(f.pcd==='Sim'?fact('PCD','Sim'+(f.pcdCid?' · CID '+esc(f.pcdCid):'')):'')
-    +(f.expFim&&f.expFim>=T?fact('Experiência até',fmt(f.expFim)):'')
+    +(expProx(f)?fact('Experiência até',fmt(expProx(f))):'')
     +(f.desligamento?fact('Desligamento',fmt(f.desligamento)+(f.motivoDeslig?'<small style="display:block">'+esc(f.motivoDeslig)+'</small>':'')):'')
     +'</div></div>';
   /* indicadores */
@@ -1355,7 +1432,8 @@ function fichaHtml(f){
     +kpi('Faltas (12 meses)',fal,jus+' justificada'+(jus===1?'':'s')+' · '+nf(atr)+' h de atraso')
     +kpi('Banco de horas',nf(saldoBH)+' h','horas extras 12 meses: '+nf(sumH(p12,p=>isHE(p.tipo)))+' h')
     +kpi('Treinamentos',trOk.length,nf(hrs)+' h concluídas'+(trV?' · '+trV+' vencido'+(trV===1?'':'s'):''))
-    +kpi('ASO',asoS,asoVF(f)?'vencimento '+fmt(asoVF(f)):'sem exame registrado');
+    +kpi('ASO',asoS,asoVF(f)?'vencimento '+fmt(asoVF(f)):'sem exame registrado')
+    +kpi('Advertências',nAdv,nAdv?'última em '+fmt((hs.find(h=>h.tipo==='Advertência')||{}).data):'nenhuma registrada');
   /* desempenho */
   const avAsc=av.slice().reverse();
   const desemp=av.length?avAsc.map(a=>'<div class="row"><span class="l">'+esc(a.ciclo)+'</span><div class="trk"><i style="width:'+Math.min(100,media(a)/5*100)+'%"></i></div><span class="v">'+nf(media(a))+'</span></div>').join('')
@@ -1388,6 +1466,7 @@ function fichaHtml(f){
   dc.forEach(d=>{if(d.emissao)ev.push({d:d.emissao,t:'Documento: '+d.tipo,s:d.ref||''})});
   ep.forEach(e=>{if(e.entrega)ev.push({d:e.entrega,t:'Entrega de EPI',s:e.epi})});
   pl.forEach(p=>{if(p.dataInclusao)ev.push({d:p.dataInclusao,t:'Inclusão no plano de saúde',s:p.plano||''})});
+  hs.forEach(h=>{if(h.data)ev.push({d:h.data,t:h.tipo,s:[hDet(h),h.obs].filter(Boolean).join(' · ')})});
   p12.filter(p=>p.tipo==='Falta').forEach(p=>ev.push({d:p.data,t:'Falta',s:p.obs||''}));
   (S.adiant13||[]).filter(x=>x.func===f.id).forEach(x=>ev.push({d:x.data,t:'Adiantamento do 13º solicitado',s:''}));
   ev.sort((a,b)=>b.d.localeCompare(a.d));
@@ -1396,6 +1475,7 @@ function fichaHtml(f){
     +'<div class="grid">'+fc('Desempenho',desemp)+fc('Frequência e banco de horas',freq)+'</div>'
     +'<div class="grid">'+fc('Férias e ausências',feH)+fc('Treinamentos e certificados',trH)+'</div>'
     +'<div class="grid">'+fc('Saúde ocupacional e plano',saH)+fc('EPIs',epH)+'</div>'
+    +'<div class="grid">'+fc('Histórico funcional',histTbl(hs,false))+'</div>'
     +'<div class="grid">'+fc('Documentos',dcH)+fc('Histórico',hist)+'</div>';
 }
 
@@ -1434,20 +1514,21 @@ function vVisao(){
 /* ---------- aniversariantes e contratos de experiência (usados em Avisos e nos totais do Dashboard) ---------- */
 const MESES_EXT=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const aniversMes=()=>live().filter(f=>f.nasc&&f.nasc.slice(5,7)===T.slice(5,7)).sort((a,b)=>a.nasc.slice(8)-b.nasc.slice(8));
-const expAVencer=()=>live().filter(f=>f.expFim&&f.expFim>=T).sort((a,b)=>a.expFim.localeCompare(b.expFim));
+const expProx=f=>[f.expFim,f.expFim90].filter(d=>d&&d>=T).sort()[0]||'';
+const expAVencer=()=>live().filter(f=>expProx(f)).sort((a,b)=>expProx(a).localeCompare(expProx(b)));
 function aniversCard(){
   const bd=aniversMes();
   return '<div class="card"><h3>Aniversariantes de '+MESES_EXT[+T.slice(5,7)-1]+' ('+bd.length+')</h3><div class="list">'+(bd.length?bd.map(f=>'<div class="li"><div>'+esc(f.nome)+'<small>'+esc(f.cargo)+'</small></div><span class="pill '+(f.nasc.slice(8)===T.slice(8)?'ok':'mu')+'">'+(f.nasc.slice(8)===T.slice(8)?'Hoje':f.nasc.slice(8)+'/'+f.nasc.slice(5,7))+'</span></div>').join(''):'<div class="empty">Nenhum aniversariante neste mês.</div>')+'</div></div>';
 }
 function expCard(){
   const ex=expAVencer();
-  return '<div class="card"><h3>Contratos de experiência a vencer ('+ex.length+')</h3><div class="list">'+(ex.length?ex.map(f=>{const d=dd(T,f.expFim);return '<div class="li"><div>'+esc(f.nome)+'<small>'+esc(f.cargo)+' · termina em '+fmt(f.expFim)+'</small></div><span class="pill '+(d<=7?'bd':d<=30?'wa':'mu')+'">'+(d===0?'Hoje':d+' dia'+(d===1?'':'s'))+'</span></div>'}).join(''):'<div class="empty">Ninguém em período de experiência.</div>')+'</div></div>';
+  return '<div class="card"><h3>Contratos de experiência a vencer ('+ex.length+')</h3><div class="list">'+(ex.length?ex.map(f=>{const d=dd(T,expProx(f));return '<div class="li"><div>'+esc(f.nome)+'<small>'+esc(f.cargo)+' · termina em '+fmt(expProx(f))+'</small></div><span class="pill '+(d<=7?'bd':d<=30?'wa':'mu')+'">'+(d===0?'Hoje':d+' dia'+(d===1?'':'s'))+'</span></div>'}).join(''):'<div class="empty">Ninguém em período de experiência.</div>')+'</div></div>';
 }
 /* totais clicáveis no Dashboard: levam para a aba Avisos */
 function resumoAvisos(){
   const al=alerts(),urg=al.filter(a=>a.sev==='bd').length,wa=al.filter(a=>a.sev==='wa').length;
   const bd=aniversMes(),hoje=bd.filter(f=>f.nasc.slice(8)===T.slice(8)).length;
-  const ex=expAVencer(),ex30=ex.filter(f=>dd(T,f.expFim)<=30).length;
+  const ex=expAVencer(),ex30=ex.filter(f=>dd(T,expProx(f))<=30).length;
   const k=(l,v,sub)=>'<button type="button" class="card kpi" data-a="tab" data-id="avisos" style="text-align:left;font:inherit;color:inherit;cursor:pointer" title="Abrir a aba Avisos"><small>'+l+'</small><b>'+v+'</b><span>'+sub+'</span></button>';
   return '<div class="kpis">'+k('Total de avisos',al.length,urg+' urgente'+(urg===1?'':'s')+' · '+wa+' em atenção')
     +k('Aniversariantes de '+MESES_EXT[+T.slice(5,7)-1],bd.length,hoje?hoje+' hoje':'nenhum hoje')
@@ -1469,7 +1550,7 @@ function pessoasDash(L,n){
 
   /* indicadores */
   const adm12=S.func.filter(f=>f.admissao&&f.admissao>d12&&f.admissao<=T).length,admMes=S.func.filter(f=>f.admissao&&f.admissao.slice(0,7)===mesAt).length;
-  const exp=L.filter(f=>f.expFim&&f.expFim>=T),exp30=exp.filter(f=>dd(T,f.expFim)<=30).length;
+  const exp=L.filter(f=>expProx(f)),exp30=exp.filter(f=>dd(T,expProx(f))<=30).length;
   const pm=S.ponto.filter(p=>p.data.slice(0,7)===mesAt);
   const hAus=pm.filter(p=>['Falta','Falta justificada','Atestado'].includes(p.tipo)).reduce((q,p)=>q+(+p.horas||0),0);
   const absen=n?hAus/(n*176):0;
@@ -1518,7 +1599,7 @@ function pessoasDash(L,n){
 
 /* ---------- funcionários ---------- */
 function vPessoas(){
-  $('#view').innerHTML=head('Funcionários','Cadastro completo, contratos e situação de cada colaborador','<button class="btn" data-a="exp" data-k="func">Exportar Excel</button><button class="btn p" data-a="new" data-k="func">+ Novo funcionário</button>')
+  $('#view').innerHTML=head('Funcionários','Cadastro completo, contratos e situação de cada colaborador','<button class="btn p" data-a="new" data-k="func">+ Novo funcionário</button>')
   +'<div class="bar"><input type="search" id="q" data-f="q" placeholder="Buscar por nome, cargo ou e-mail" value="'+esc(UI.q)+'">'
   +'<select data-f="dep"><option value="">Todos os departamentos</option>'+DEPS.map(d=>'<option'+(UI.dep===d?' selected':'')+'>'+d+'</option>').join('')+'</select>'
   +'<select data-f="st"><option value="">Todas as situações</option>'+SFUNC.map(d=>'<option'+(UI.st===d?' selected':'')+'>'+d+'</option>').join('')+'</select>'
@@ -1530,7 +1611,7 @@ function lPessoas(){
   const r=fPessoas().sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
   $('#list').innerHTML=tbl(['Nome','Departamento','Contrato','Admissão','#Salário','Situação',''],r.map(f=>{
     const ex=[];if(asoVF(f)&&dd(T,asoVF(f))<0&&f.status!=='Desligado')ex.push(pill('ASO vencido','bd'));
-    if(f.expFim&&dd(T,f.expFim)>=0&&dd(T,f.expFim)<=30&&f.status!=='Desligado')ex.push(pill('Experiência','wa'));
+    if(expProx(f)&&dd(T,expProx(f))<=30&&f.status!=='Desligado')ex.push(pill('Experiência','wa'));
     return '<tr><td><b>'+esc(f.nome)+'</b><small>'+esc(f.cargo)+'</small></td><td>'+esc(f.depto)+'</td><td>'+esc(f.contrato)+'</td><td>'+fmt(f.admissao)+'<small>'+(f.admissao?(dd(f.admissao,f.desligamento||T)/365.25).toLocaleString('pt-BR',{maximumFractionDigits:1})+' anos':'')+'</small></td><td class="num">'+brl(f.salario)+'</td><td>'+pill(f.status)+' '+ex.join(' ')+'</td>'+rowAct('func',f.id)+'</tr>';
   }).join('')||empty('Nenhum funcionário encontrado.'))+'<div class="note">'+r.length+' de '+S.func.length+' registros.</div>';
 }
@@ -1558,7 +1639,7 @@ function lPonto(){
 
 /* ---------- férias e ausências ---------- */
 function vAus(){
-  $('#view').innerHTML=head('Férias e ausências','Solicitações, calendário dos próximos 60 dias e direito a férias','<button class="btn" data-a="exp" data-k="ferias">Exportar Excel</button><button class="btn p" data-a="new" data-k="ferias">+ Nova solicitação</button>')
+  $('#view').innerHTML=head('Férias e ausências','Solicitações, calendário dos próximos 60 dias e direito a férias','<button class="btn p" data-a="new" data-k="ferias">+ Nova solicitação</button>')
   +'<div class="chips">'+['','Pendente','Aprovada','Recusada','Concluída'].map(s=>'<button data-a="aus" data-id="'+s+'" class="'+(UI.aus===s?'on':'')+'">'+(s||'Todas')+'</button>').join('')+'</div><div class="bar"><input type="search" data-f="aq" placeholder="Buscar por funcionário, tipo, status ou observação" value="'+esc(UI.aq)+'"></div><div id="list"></div>';
   lAus();
 }
@@ -1601,7 +1682,7 @@ function vRec(){
 /* ---------- desempenho ---------- */
 function vDes(){
   const ciclos=[...new Set(S.aval.map(a=>a.ciclo))].sort().reverse();if(!UI.ciclo||!ciclos.includes(UI.ciclo))UI.ciclo=ciclos[0]||'';
-  $('#view').innerHTML=head('Desempenho','Avaliações por ciclo e matriz de desempenho e potencial','<button class="btn" data-a="exp" data-k="aval">Exportar Excel</button><button class="btn p" data-a="new" data-k="aval">+ Nova avaliação</button>')
+  $('#view').innerHTML=head('Desempenho','Avaliações por ciclo e matriz de desempenho e potencial','<button class="btn p" data-a="new" data-k="aval">+ Nova avaliação</button>')
   +'<div class="bar"><input type="search" data-f="xq" placeholder="Buscar por funcionário, cargo, potencial ou feedback" value="'+esc(UI.xq)+'"><select data-f="ciclo">'+(ciclos.map(c=>'<option'+(UI.ciclo===c?' selected':'')+'>'+esc(c)+'</option>').join('')||'<option value="">Sem ciclos</option>')+'</select></div><div id="list"></div>';
   lDes();
 }
@@ -1684,12 +1765,11 @@ function lSaude(){
   const as=(S.asos||[]).filter(a=>ids.has(a.func)&&match(a.func)&&(!UI.sa||(cur[a.func]===a&&stV(asoVencOf(a))===UI.sa))).sort((a,b)=>asoVencOf(a).localeCompare(asoVencOf(b)));
   const com=new Set((S.planos||[]).filter(p=>ids.has(p.func)).map(p=>p.func)).size;
   const pAll=(S.planos||[]).filter(p=>ids.has(p.func)),dep=pAll.reduce((a,p)=>a+(+p.dependentes||0),0),comDep=pAll.filter(p=>+p.dependentes>0).length;
-  const xb=k=>'<button class="btn s" data-a="exp" data-k="'+k+'">Exportar Excel</button>';
   const sp=UI.sv==='plano',sA=!sp,se=document.querySelector('[data-f="sa"]');if(se)se.style.display=sp?'none':'';
   $('#list').innerHTML='<div class="kpis">'+(sp?kpi('Com plano de saúde',com,'de '+L.length+' colaboradores')+kpi('Dependentes',dep,'em '+comDep+' plano'+(comDep===1?'':'s')+' com dependentes'):'')+(sA?kpi('ASO vencido',at.filter(a=>stV(asoVencOf(a))==='Vencido').length,'agendar exame periódico')+kpi('ASO a vencer',at.filter(a=>stV(asoVencOf(a))==='A vencer').length,'nos próximos 30 dias'):'')+'</div>'
-  +(sp?'<div style="display:flex;align-items:center;gap:10px;margin:6px 0 4px"><h3 style="margin:0;flex:1">Tabela plano</h3>'+xb('planos')+'</div>'
+  +(sp?'<div style="display:flex;align-items:center;gap:10px;margin:6px 0 4px"><h3 style="margin:0;flex:1">Tabela plano</h3></div>'
   +tbl(['Funcionário','Departamento','Tipo','Plano','Data de inclusão','#Dependentes','Nomes dos dependentes',''],ps.map(p=>{const f=fById(p.func);return '<tr><td><b>'+esc(f.nome)+'</b><small>'+esc(f.cargo)+'</small></td><td>'+esc(f.depto)+'</td><td>'+esc(p.tipo||'—')+'</td><td>'+esc(p.plano||'—')+'</td><td>'+(p.dataInclusao?fmt(p.dataInclusao):'—')+'</td><td class="num">'+(+p.dependentes||0)+'</td><td>'+esc(p.nomesDep||'—')+'</td>'+rowAct('planos',p.id)+'</tr>'}).join('')||empty('Nenhum plano de saúde incluído.')):'')
-  +(sA?'<div style="display:flex;align-items:center;gap:10px;margin:'+(sp?18:6)+'px 0 4px"><h3 style="margin:0;flex:1">Tabela ASO</h3>'+xb('asos')+'</div>'
+  +(sA?'<div style="display:flex;align-items:center;gap:10px;margin:'+(sp?18:6)+'px 0 4px"><h3 style="margin:0;flex:1">Tabela ASO</h3></div>'
   +tbl(['Funcionário','Tipo de exame','Exame','Data do exame','Periodicidade','Vencimento','Situação',''],as.map(a=>{const f=fById(a.func),v=asoVencOf(a);return '<tr><td><b>'+esc(f.nome)+'</b><small>'+esc(f.cargo)+'</small></td><td>'+esc(a.tipo||'—')+'</td><td>'+esc(a.exame||'—')+(a.obs?'<small>'+esc(a.obs)+'</small>':'')+'</td><td>'+fmt(a.data)+'</td><td>'+(a.period?esc(a.period)+' meses':'—')+'</td><td>'+fmt(v)+'</td><td>'+(cur[a.func]===a?pill(stV(v)):pill('Não considerado','mu'))+'</td>'+rowAct('asos',a.id)+'</tr>'}).join('')||empty('Nenhum ASO incluído.')):'')
   +'<div class="note">'+(sp?ps.length+' plano'+(ps.length===1?'':'s'):'')+(sp&&sA?' e ':'')+(sA?as.length+' ASO'+(as.length===1?'':'s'):'')+' de '+L.length+' colaboradores ativos. O vencimento do ASO é a data do exame somada à periodicidade; quando há mais de um exame do mesmo funcionário, vale o de menor prazo (vencimento mais próximo).</div>';
 }
@@ -1704,7 +1784,7 @@ function vEpis(){
   const bar=eb==='estoque'?'<input type="search" data-f="eq" placeholder="Buscar item" value="'+esc(UI.eq)+'"><select data-f="est"><option value="">Todas as situações</option>'+opt(['Normal','Abaixo do mínimo','Zerado'],UI.est)+'</select>'
     :eb==='mov'?'<input type="search" data-f="eq" placeholder="Buscar item, funcionário ou documento" value="'+esc(UI.eq)+'"><select data-f="mt"><option value="">Todos os tipos</option>'+opt(['Entrada','Saída','Ajuste'],UI.mt)+'</select>'
     :'<input type="search" data-f="eq" placeholder="Buscar por funcionário ou EPI" value="'+esc(UI.eq)+'"><select data-f="es"><option value="">Todas as situações</option>'+opt(['Em uso','Troca vencida','Devolvido','Substituído'],UI.es)+'</select>';
-  $('#view').innerHTML=head('Controle de EPIs','Estoque, entradas e saídas de material e entregas aos funcionários','<button class="btn" data-a="exp" data-k="'+ek+'">Exportar Excel</button><button class="btn" data-a="new" data-k="estq">+ Novo item</button><button class="btn" data-a="new" data-k="entrada">+ Entrada</button><button class="btn p" data-a="new" data-k="saida">− Saída</button>')
+  $('#view').innerHTML=head('Controle de EPIs','Estoque, entradas e saídas de material e entregas aos funcionários','<button class="btn" data-a="new" data-k="estq">+ Novo item</button><button class="btn" data-a="new" data-k="entrada">+ Entrada</button><button class="btn p" data-a="new" data-k="saida">− Saída</button>')
   +'<div class="bar">'+tabs+'</div><div class="bar">'+bar+'</div><div id="list"></div>';
   lEpis();
 }
@@ -1914,7 +1994,7 @@ function prazo(a){
 function vAvisos(){
   const al=alerts(),cnt=k=>al.filter(a=>a.sev===k).length,mods=[...new Set(al.map(a=>a.tab))];
   const r=al.filter(a=>(!UI.avs||a.sev===UI.avs)&&(!UI.avm||a.tab===UI.avm));
-  $('#view').innerHTML=head('Avisos','Todas as pendências e vencimentos da equipe, do mais urgente ao menos urgente','<button class="btn p" data-a="xls">Gerar relatório em Excel</button>')
+  $('#view').innerHTML=head('Avisos','Todas as pendências e vencimentos da equipe, do mais urgente ao menos urgente','')
   +urgentHtml()
   +'<div class="kpis">'+kpi('Urgentes',cnt('bd'),'exigem ação imediata')+kpi('Atenção',cnt('wa'),'vencem em breve')+kpi('Informativos',cnt('in'),'aguardam sua decisão')+kpi('Total de avisos',al.length,'em '+mods.length+' módulo'+(mods.length===1?'':'s'))+'</div>'
   +'<div class="chips">'+[['','Todos',al.length],['bd','Urgentes',cnt('bd')],['wa','Atenção',cnt('wa')],['in','Informativos',cnt('in')]].map(x=>'<button data-a="avs" data-id="'+x[0]+'" class="'+(UI.avs===x[0]?'on':'')+'">'+x[1]+' ('+x[2]+')</button>').join('')+'</div>'
@@ -1937,7 +2017,7 @@ function xSheet(name,head,rows,fm,widths){
    +'</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FreezePanes/><FrozenNoSplit/><SplitHorizontal>1</SplitHorizontal><TopRowBottomPane>1</TopRowBottomPane><ActivePane>2</ActivePane></WorksheetOptions></Worksheet>';
 }
 function buildXls(opt){
-  const W=n=>!opt||opt.sheets.has(n);
+  const W=n=>xAllowed(n)&&(!opt||opt.sheets.has(n));
   const L=live(),al=alerts(),cnt=k=>al.filter(a=>a.sev===k).length;
   const d12=addD(T,-365),deslig=S.func.filter(f=>f.desligamento&&f.desligamento>d12&&f.desligamento<=T).length,avg=(L.length+hcAt(d12))/2;
   const casa=L.length?L.reduce((a,f)=>a+dd(f.admissao,T),0)/L.length/365.25:0;
@@ -1954,6 +2034,9 @@ function buildXls(opt){
   if(W('13º salário'))sh.push(xSheet('13º salário',['Funcionário','Cargo','Data da solicitação'],(S.adiant13||[]).slice().sort((a,b)=>b.data.localeCompare(a.data)).map(x=>[nm(x.func),fById(x.func)?.cargo||'',fmt(x.data)]),[],[170,170,120]));
   if(W('Ausências'))sh.push(xSheet('Ausências',['Funcionário','Tipo','CID','Início','Fim','Dias','Status','Observação'],S.ferias.slice().sort((a,b)=>b.inicio.localeCompare(a.inicio)).map(v=>[nm(v.func),v.tipo,v.cid||'',fmt(v.inicio),fmt(v.fim),dd(v.inicio,v.fim)+1,v.status,v.obs||'']),['s','s','s','s','s','i'],[170,140,70,90,90,60,90,220]));
   if(W('Avaliações')){const v=EXP.aval();sh.push(xSheet('Avaliações',v[1],v[2],v[3],[80,170,170,70,100,70,80,300]))}
+  if(W('Plano de saúde')){const v=EXP.planos();sh.push(xSheet('Plano de saúde',v[1],v[2],v[3],[170,140,100,140,110,90,300]))}
+  if(W('ASO')){const v=EXP.asos();sh.push(xSheet('ASO',v[1],v[2],v[3],[170,130,170,100,110,100,90,300]))}
+  if(W('Histórico funcional')){const v=EXP.hist();sh.push(xSheet('Histórico funcional',v[1],v[2],v[3],[170,130,80,90,170,170,170,120,300]))}
   {const a=EXP.estq(),b=EXP.mov(),c=EXP.epis(),cp=EXP.compras();
   if(W('Compras VT-VA'))sh.push(xSheet('Compras VT-VA',cp[1],cp[2],cp[3]));if(W('Estoque de EPIs'))sh.push(xSheet('Estoque de EPIs',a[1],a[2],a[3]));if(W('Movimentações EPIs'))sh.push(xSheet('Movimentações EPIs',b[1],b[2],b[3]));if(W('Entregas EPIs'))sh.push(xSheet('Entregas EPIs',c[1],c[2],c[3]))}
   return xWb(sh);
@@ -1968,7 +2051,7 @@ function xFunc(list,cols){
     if(x.k==='gestor')return f.gestor?nm(f.gestor):'';
     if(x.t==='date')return fmt(v);
     if(x.t==='num')return +v||0;
-    if(x.t==='sel'&&!v&&typeof x.o[0]==='string')return x.o[0];
+    if(x.t==='sel'&&!v&&!x.blank&&typeof x.o[0]==='string')return x.o[0];
     return v||'';
   }).concat([f.status||'',f.admissao?{v:dd(f.admissao,f.desligamento||T)/365.25,f:'n'}:'',fmt(f.desligamento),f.motivoDeslig||'',f.aviso||'']));
   if(cols){const ix=[...cols].sort((a,b)=>a-b);return [ix.map(i=>head[i]),rows.map(r=>ix.map(i=>r[i])),ix.map(i=>fm[i])]}
@@ -1985,15 +2068,21 @@ async function saveXls(xml,name){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([xml],{type:'application/vnd.ms-excel'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Arquivo Excel gerado')}
   catch(e){toast('Exportação indisponível neste modo de visualização')}
 }
-const XSHEETS=['Resumo','Por departamento','Avisos','Funcionários','13º salário','Ausências','Avaliações','Compras VT-VA','Estoque de EPIs','Movimentações EPIs','Entregas EPIs'];
+const XSHEETS=['Resumo','Por departamento','Avisos','Funcionários','13º salário','Ausências','Avaliações','Plano de saúde','ASO','Compras VT-VA','Estoque de EPIs','Movimentações EPIs','Entregas EPIs','Histórico funcional'];
+/* cada aba do relatório só é oferecida a quem tem acesso à aba do painel correspondente */
+const XTAB={'Resumo':['visao'],'Por departamento':['visao'],'Avisos':['avisos'],'Funcionários':['pessoas'],'13º salário':['folha'],'Ausências':['ausencias'],'Avaliações':['desempenho'],'Plano de saúde':['saude'],'ASO':['saude'],'Compras VT-VA':['compras'],'Estoque de EPIs':['epis'],'Movimentações EPIs':['epis'],'Entregas EPIs':['epis'],'Histórico funcional':['empregado']};
+const XEXP={func:['pessoas'],ferias:['ausencias'],aval:['desempenho'],planos:['saude'],asos:['saude'],compras:['compras'],estq:['epis'],mov:['epis'],epis:['epis'],hist:['empregado']};
+const canAny=a=>!window.canTab||a.some(t=>window.canTab(t));
+const xAllowed=n=>canAny(XTAB[n]||[]);
 function exportXls(){
-  const dl=$('#dxl'),head=xFunc([])[0];
+  const dl=$('#dxl'),head=xFunc([])[0],SH=XSHEETS.filter(xAllowed),hasF=SH.includes('Funcionários');
+  if(!SH.length){toast('Seu perfil não tem abas liberadas para exportar.');return}
   const box=(cls,v,l)=>'<label><input type="checkbox" class="'+cls+'" value="'+esc(v)+'" checked> '+esc(l)+'</label>';
   const hd=(t,g)=>'<div class="xh"><h3>'+t+'</h3><button type="button" class="btn s" data-x="'+g+'1">Marcar todas</button><button type="button" class="btn s" data-x="'+g+'0">Limpar</button></div>';
-  $('#dxlb').innerHTML=hd('Abas do relatório','sh')+'<div class="xg">'+XSHEETS.map(n=>box('xs',n,n)).join('')+'</div>'
-    +hd('Colunas da aba Funcionários','co')+'<div class="xg" id="xcols">'+head.map((h,i)=>box('xc',i,h)).join('')+'</div>'
-    +'<label style="display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="xdesl" checked> Incluir funcionários desligados</label>';
-  const sync=()=>{const on=dl.querySelector('.xs[value="Funcionários"]').checked;$('#xcols').style.opacity=on?'':'.45';dl.querySelectorAll('.xc,#xdesl').forEach(i=>i.disabled=!on)};
+  $('#dxlb').innerHTML=hd('Abas do relatório','sh')+'<div class="xg">'+SH.map(n=>box('xs',n,n)).join('')+'</div>'
+    +(hasF?hd('Colunas da aba Funcionários','co')+'<div class="xg" id="xcols">'+head.map((h,i)=>box('xc',i,h)).join('')+'</div>'
+    +'<label style="display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" id="xdesl" checked> Incluir funcionários desligados</label>':'');
+  const sync=()=>{if(!hasF)return;const on=dl.querySelector('.xs[value="Funcionários"]').checked;$('#xcols').style.opacity=on?'':'.45';dl.querySelectorAll('.xc,#xdesl').forEach(i=>i.disabled=!on)};
   dl.onchange=e=>{if(e.target.classList.contains('xs'))sync()};
   dl.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const g=b.dataset.x.slice(0,2),on=b.dataset.x.slice(2)==='1';dl.querySelectorAll(g==='sh'?'.xs':'.xc').forEach(i=>{i.checked=on});sync()};
   $('#dxlc').onclick=()=>dl.close();
@@ -2001,7 +2090,7 @@ function exportXls(){
     const sheets=new Set([...dl.querySelectorAll('.xs:checked')].map(i=>i.value)),cols=new Set([...dl.querySelectorAll('.xc:checked')].map(i=>+i.value));
     if(!sheets.size){toast('Marque ao menos uma aba.');return}
     if(sheets.has('Funcionários')&&!cols.size){toast('Marque ao menos uma coluna de Funcionários.');return}
-    let xml;try{xml=buildXls({sheets,cols:cols.size===head.length?null:cols,desl:$('#xdesl').checked})}catch(e){toast('Não foi possível montar o relatório');return}
+    let xml;try{xml=buildXls({sheets,cols:cols.size===head.length?null:cols,desl:hasF?$('#xdesl').checked:true})}catch(e){toast('Não foi possível montar o relatório');return}
     dl.close();saveXls(xml,'painel-rh-'+T+'.xls');
   };
   sync();dl.showModal();
@@ -2012,6 +2101,7 @@ const EXP={
   func:()=>{const x=xFunc(fPessoas());return['funcionarios',x[0],x[1],x[2]]},
   ferias:()=>['ausencias',['Funcionário','Tipo','CID','Início','Fim','Dias','Status','Observação'],S.ferias.map(v=>[nm(v.func),v.tipo,v.cid||'',fmt(v.inicio),fmt(v.fim),dd(v.inicio,v.fim)+1,v.status,v.obs||'']),['s','s','s','s','s','i']],
   aval:()=>['avaliacoes',['Ciclo','Funcionário','Cargo','Entrega','Comportamento','Média','Potencial','Feedback'],S.aval.map(a=>[a.ciclo,nm(a.func),fById(a.func)?.cargo||'',+a.entrega||0,+a.comportamento||0,((+a.entrega||0)+(+a.comportamento||0))/2,a.potencial,a.feedback||'']),['s','s','s','i','i','n']],
+  hist:()=>['historico-funcional',['Funcionário','Departamento','Unidade','Data','Tipo de registro','Anterior','Novo','Tipo de advertência','Observação'],(S.hist||[]).filter(h=>fById(h.func)).slice().sort((a,b)=>(b.data||'').localeCompare(a.data||'')||nm(a.func).localeCompare(nm(b.func),'pt-BR')).map(h=>{const f=fById(h.func);return[f.nome,f.depto||'',f.unidade||'',fmt(h.data),h.tipo||'',hVal(h,h.de),hVal(h,h.para),h.adv||'',h.obs||'']}),['s','s','s','s','s','s','s','s','s']],
   planos:()=>['tabela-plano',['Funcionário','Departamento','Tipo','Plano','Data de inclusão','Dependentes','Nomes dos dependentes'],(S.planos||[]).filter(p=>fById(p.func)).map(p=>[nm(p.func),fById(p.func).depto,p.tipo||'',p.plano||'',fmt(p.dataInclusao),+p.dependentes||0,p.nomesDep||'']),['s','s','s','s','s','i','s']],
   asos:()=>['tabela-aso',['Funcionário','Tipo de exame','Exame','Data do exame','Periodicidade (meses)','Vencimento','Situação','Observações'],(S.asos||[]).filter(a=>fById(a.func)).map(a=>[nm(a.func),a.tipo||'',a.exame||'',fmt(a.data),+a.period||0,fmt(asoVencOf(a)),stV(asoVencOf(a)),a.obs||'']),['s','s','s','s','i','s','s','s']],
   compras:()=>['compras-vt-va',['Competência','Data da compra','Benefício','Unidade','Fornecedor / operadora','Observação','Valor','Nota / pedido','Situação'],(S.compras||[]).slice().sort((a,b)=>(b.comp||'').localeCompare(a.comp||'')||(b.data||'').localeCompare(a.data||'')).map(c=>[fmtM(c.comp),fmt(c.data),c.tipo,c.unidade||'',c.forn||'',c.obs||'',+c.valor||0,c.nf||'',c.status||'']),['s','s','s','s','s','s','m']],
@@ -2023,7 +2113,7 @@ const ACT={
   sb:()=>setSb(!document.body.classList.contains('sbc')),
   tab:d=>{cur=d.id;try{location.hash=cur}catch(e){}if(innerWidth<=900)setSb(true,false);render()},
   imprimir:()=>window.print(),new:d=>openForm(d.k),mvnew:d=>openForm(d.k,null,{item:d.id}),dnew:d=>openForm('docs',null,{func:d.id,tipo:d.t||'Contrato de trabalho'}),dsub:d=>{UI.dsub=d.id;UI.dq='';UI.dtp='';UI.dsi='';vDocs()},eb:d=>{UI.eb=d.id;UI.eq='';UI.est='';UI.mt='';UI.es='';vEpis()},edit:d=>openForm(d.k,d.id),del:d=>del(d.k,d.id),
-  exp:d=>{const[n,h,r,fm]=EXP[d.k]();saveXls(xWb([xSheet(n.charAt(0).toUpperCase()+n.slice(1),h,r,fm)]),n+'-'+T+'.xls')},
+  exp:d=>{if(!canAny(XEXP[d.k]||[])){toast('Seu perfil não tem acesso a esta exportação.');return}const[n,h,r,fm]=EXP[d.k]();saveXls(xWb([xSheet(n.charAt(0).toUpperCase()+n.slice(1),h,r,fm)]),n+'-'+T+'.xls')},
   st:d=>{const v=S.ferias.find(x=>x.id===d.id);v.status=d.v;if(d.v==='Aprovada'&&v.tipo==='Férias'&&v.inicio<=T&&v.fim>=T){const f=fById(v.func);if(f)f.status='Férias',persist('func')}persist('ferias');render();toast(d.v==='Aprovada'?'Solicitação aprovada':'Solicitação recusada')},
   aus:d=>{UI.aus=d.id;vAus()},
   mv:d=>{const c=S.cand.find(x=>x.id===d.id),i=ETAPAS.indexOf(c.etapa)+ +d.d;if(i<0||i>=ETAPAS.length)return;c.etapa=ETAPAS[i];persist('cand');render()},
@@ -2035,11 +2125,11 @@ const ACT={
   xls:()=>exportXls(),
   avs:d=>{UI.avs=d.id;vAvisos()},
   rbretry:()=>window.startSync&&window.startSync(),
-  clear:()=>{S={func:[],ferias:[],ponto:[],vagas:[],cand:[],aval:[],trein:[],adiant13:[],epis:[],estq:[],mov:[],compras:[],docs:[],planos:[],asos:[],fotos:[],cfg:S.cfg};touched=true;KEYS.forEach(k=>dirty.add(k));persist('func');render();toast('Pronto para cadastrar sua equipe')}
+  clear:()=>{S={func:[],ferias:[],ponto:[],vagas:[],cand:[],aval:[],trein:[],adiant13:[],epis:[],estq:[],mov:[],compras:[],docs:[],planos:[],asos:[],fotos:[],hist:[],cfg:S.cfg};touched=true;KEYS.forEach(k=>dirty.add(k));persist('func');render();toast('Pronto para cadastrar sua equipe')}
 };
 /* ---------- Área do empregado: dados pessoais e fotos dos documentos ---------- */
 const EMP_GRUPOS=[
-  ['Dados pessoais',['genero','nasc','estCivil','escolaridade']],
+  ['Dados pessoais',['genero','racaCor','nasc','estCivil','escolaridade']],
   ['Números dos documentos',['cpf','cnh','ctps','pis','titulo']],
   ['Filiação',['pai','mae']],
   ['Endereço',['cep','endereco','numero','bairro','cidade']],
@@ -2204,6 +2294,16 @@ function empDados(f){
   return p.dn===p.dt?pill('Completo','ok'):pill(p.dn+' de '+p.dt+' campos','mu');
 }
 
+
+/* painel "Histórico" da Área do empregado */
+const histTbl=(L,edit)=>L.length?tbl(['Data','Tipo','Alteração','Observação'].concat(edit?['']:[]),L.map(h=>'<tr><td>'+fmt(h.data)+'</td><td>'+pill(h.tipo,HCLS[h.tipo]||'mu')+'</td><td>'+esc(hDet(h)||'—')+'</td><td>'+esc(h.obs||'—')+'</td>'
+  +(edit?'<td class="act"><button class="btn s" data-a="edit" data-k="hist" data-id="'+h.id+'">Editar</button><button class="btn s d" data-a="del" data-k="hist" data-id="'+h.id+'">Excluir</button></td>':'')+'</tr>').join('')):'<div class="empty">Nenhum registro no histórico.</div>';
+function histRefresh(){
+  const d=$('#dhist');if(!d||!d.open)return;const f=fById(UI.hf);if(!f){d.close();return}
+  $('#dhT').textContent='Histórico de '+f.nome;
+  $('#dhS').textContent=(f.cargo||'—')+' · '+(f.depto||'—')+(f.unidade?' · '+f.unidade:'');
+  $('#dhB').innerHTML=histTbl(hList(f.id),true);
+}
 function empDetail(f,locked){
   const dr=UI.edraft||{},p=empProg(f),first=(f.nome||'').split(' ')[0];
   const bar=(l,a,b)=>'<div class="row"><span class="l">'+l+'</span><div class="trk"><i style="width:'+(b?a/b*100:0)+'%"></i></div><span class="v">'+a+'/'+b+'</span></div>';
@@ -2224,7 +2324,7 @@ function empDetail(f,locked){
     const c=fd(k);if(!c)return'';
     const raw=k in dr?dr[k]:(f[k]??''),id='ed-'+k;let inp;
     if(c.t==='sel'){const o=c.o.map(x=>Array.isArray(x)?x:[x,x]);if(raw&&!o.some(x=>x[0]===raw))o.push([raw,raw]);
-      inp='<select id="'+id+'" data-k="'+k+'">'+o.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===raw?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>'}
+      inp='<select id="'+id+'" data-k="'+k+'">'+(c.blank&&!raw?'<option value="" selected hidden></option>':'')+o.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===raw?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>'}
     else inp='<input id="'+id+'" data-k="'+k+'" type="'+(c.t==='num'?'number" min="0" step="1':c.t||'text')+'" value="'+esc(raw)+'"'+(EMP_MAX[k]?' inputmode="numeric" maxlength="'+EMP_MAX[k]+'"':'')+(k==='tel'?' inputmode="tel"':'')+(k==='cpf'?' placeholder="Somente números"':k==='cep'?' placeholder="00000-000"':'')+'>';
     return '<div class="f"><label for="'+id+'">'+esc(c.l)+(EMP_OPT.includes(k)?' (opcional)':'')+'</label>'+inp+'</div>';
   };
@@ -2255,7 +2355,7 @@ function vEmp(){
   const opts=live_.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR')).map(f=>'<option value="'+f.id+'"'+(UI.ef===f.id?' selected':'')+'>'+esc(f.nome)+(f.unidade?' — '+esc(f.unidade):'')+'</option>').join('');
   const sel='<select data-f="ef" style="min-width:260px"><option value="">Funcionário: escolha para abrir</option>'+opts+'</select>';
   if(c.f){
-    $('#view').innerHTML=head('Área do empregado','Preencha com o empregado ou confira o que ele enviou','<button class="btn" data-a="empback">← Voltar à lista</button>')
+    $('#view').innerHTML=head('Área do empregado','Preencha com o empregado ou confira o que ele enviou','<button class="btn" data-a="hist" data-id="'+c.f.id+'">Histórico</button><button class="btn" data-a="empback">← Voltar à lista</button>')
       +'<div class="bar">'+sel+'</div>'+empDetail(c.f,false);hydrateImgs();return;
   }
   const and=live_.filter(f=>f.cadPend).length;
@@ -2273,10 +2373,10 @@ function lEmpList(){
     if(UI.emf==='inc')return !empProg(f).ok;return true}).sort((a,b)=>(b.cadPend?1:0)-(a.cadPend?1:0)||a.nome.localeCompare(b.nome,'pt-BR'));
   $('#emlist').innerHTML=tbl(['Funcionário','Dados pessoais','Documentos obrigatórios','Fotos',''],r.map(f=>{
     const p=empProg(f),fo=(S.fotos||[]).filter(x=>x.func===f.id),np=fo.filter(x=>x.status==='Enviado').length;
-    return '<tr><td><div style="display:flex;gap:10px;align-items:center">'+avFunc(f,'s')+'<div><b>'+esc(f.nome)+'</b>'+(f.cadPend?' <span class="pill in">Cadastro em andamento</span>':'')+'<small>'+esc(f.depto||'')+(f.unidade?' · '+esc(f.unidade):'')+(f.cadPend&&f.tempLogin?' · login: '+esc(f.tempLogin):'')+'</small></div></div></td><td>'+empDados(f)+'</td><td>'+p.dc+' de '+p.dct+'</td><td>'+(fo.length?fo.length+' enviada'+(fo.length>1?'s':'')+(np?' · '+pill(np+' p/ conferir','wa'):''):'—')+'</td><td class="act"><button class="btn s p" data-a="empopen" data-id="'+f.id+'">Abrir</button></td></tr>'}).join('')||empty('Nenhum funcionário encontrado.'));
+    return '<tr><td><div style="display:flex;gap:10px;align-items:center">'+avFunc(f,'s')+'<div><b>'+esc(f.nome)+'</b>'+(f.cadPend?' <span class="pill in">Cadastro em andamento</span>':'')+'<small>'+esc(f.depto||'')+(f.unidade?' · '+esc(f.unidade):'')+(f.cadPend&&f.tempLogin?' · login: '+esc(f.tempLogin):'')+'</small></div></div></td><td>'+empDados(f)+'</td><td>'+p.dc+' de '+p.dct+'</td><td>'+(fo.length?fo.length+' enviada'+(fo.length>1?'s':'')+(np?' · '+pill(np+' p/ conferir','wa'):''):'—')+'</td><td class="act"><button class="btn s" data-a="hist" data-id="'+f.id+'">Histórico</button><button class="btn s p" data-a="empopen" data-id="'+f.id+'">Abrir</button></td></tr>'}).join('')||empty('Nenhum funcionário encontrado.'));
   hydrateImgs();
 }
-const emDocLink=d=>String(d.arq||'').startsWith('foto:')?' <button type="button" class="btn s" data-a="verfoto" data-id="'+d.arq.slice(5).split(',')[0]+'">Ver foto</button>':'';
+const emDocLink=d=>String(d.arq||'').startsWith('foto:')?' <button type="button" class="btn s" data-a="verfoto" data-ro="1" data-id="'+d.arq.slice(5).split(',')[0]+'">Ver foto</button>':'';
 
 async function empUpload(files,tipo,fid){
   const u=window.curUser?window.curUser():null;
@@ -2318,6 +2418,9 @@ Object.assign(ACT,{
 });
 Object.assign(ACT,{
   empopen:d=>{UI.ef=d.id;vEmp()},
+  hist:d=>{const f=fById(d.id);if(!f)return;UI.hf=f.id;$('#dhist').showModal();histRefresh()},
+  histnovo:()=>{if(!UI.hf)return;openForm('hist',null,{func:UI.hf})},
+  histclose:()=>$('#dhist').close(),
   empback:()=>{UI.ef='';vEmp()},
   empcam:d=>{const c=empCtx();if(!c.f)return;UI._et=d.tipo;UI._efid=c.f.id;$('#empCam').value='';$('#empCam').click()},
   empgal:d=>{const c=empCtx();if(!c.f)return;UI._et=d.tipo;UI._efid=c.f.id;$('#empGal').value='';$('#empGal').click()},
@@ -2343,7 +2446,9 @@ Object.assign(ACT,{
     const c=empCtx(),im=$('#dfI');
     $('#dfT').textContent=r.tipo;
     $('#dfS').innerHTML=(c.locked?'':'<b>'+esc(nm(r.func))+'</b> · ')+'enviada em '+fmt(r.em)+' · '+pill(r.status,FST[r.status])+(r.motivo?'<br>Motivo: '+esc(r.motivo):'');
-    $('#dfR').hidden=c.locked;$('#dfM').value='';
+    const ro=!!d.ro; /* aberto pelo resumo individual: somente visualizar */
+    $('#dfR').hidden=c.locked||ro;$('#dfM').value='';
+    if(ro)$('#dfA').innerHTML='';else
     $('#dfA').innerHTML='<button class="btn" data-a="verfotobaixar" data-id="'+r.id+'">Baixar</button>'
       +(!c.locked&&r.status!=='Aprovado'?'<button class="btn p" data-a="empapr" data-id="'+r.id+'">Aprovar</button>':'')
       +(!c.locked&&r.status!=='Recusado'?'<button class="btn d" data-a="emprec" data-id="'+r.id+'">Recusar</button>':'')
@@ -2703,7 +2808,7 @@ function usAcc(r){
 }
 function vUsuarios(){
   const U=getU(),ks=usSorted(),adm=ks.filter(k=>U[k].role==='admin').length,off=ks.filter(k=>U[k].ativo===false).length;
-  $('#view').innerHTML=head('Usuários','Cadastre pessoas e escolha quais abas cada uma pode acessar','<button class="btn p" data-a="unew">Novo usuário</button>')
+  $('#view').innerHTML=head('Usuários','Cadastre pessoas e escolha quais abas cada uma pode acessar','<button class="btn p" data-a="unew">Novo usuário</button><button type="button" class="btn gear" data-a="ucfg" title="Configuração" aria-label="Configuração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>')
   +'<div class="kpis">'+kpi('Usuários',ks.length,'cadastrados')+kpi('Administradores',adm,'acesso total')+kpi('Inativos',off,'sem acesso ao painel')+'</div>'
   +tbl(['Usuário','Perfil','Abas liberadas','Situação',''],ks.map(k=>{const r=U[k],own=k===me,fixed=k==='admin';
     return '<tr><td><div class="us-who"><b>'+esc(r.nome||k)+(own?' <span class="pill mu">você</span>':'')+'</b><small>@'+esc(k)+'</small></div></td>'
@@ -2770,8 +2875,165 @@ $('#usForm').addEventListener('submit',async e=>{
   if(k===me){paintUser();applyAccess()}else vUsuarios();
   toast(usEd?'Usuário atualizado':'Usuário criado');
 });
+
+/* ---------- configuração (protegida por senha) e importação de funcionários por planilha ---------- */
+const CFG_PW='jonathan';
+const impN=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim().toLowerCase();
+const impXml=t=>new DOMParser().parseFromString(t,'application/xml');
+const impCol=r=>{let n=0;for(const ch of String(r).replace(/[^A-Z]/gi,'').toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1};
+async function impUnzip(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)throw new Error('fmt');
+  const n=dv.getUint16(e+10,true);let q=dv.getUint32(e+16,true);const ent={};
+  for(let i=0;i<n;i++){
+    if(dv.getUint32(q,true)!==0x02014b50)break;
+    const m=dv.getUint16(q+10,true),cs=dv.getUint32(q+20,true),nl=dv.getUint16(q+28,true),xl=dv.getUint16(q+30,true),cl=dv.getUint16(q+32,true),lo=dv.getUint32(q+42,true);
+    ent[new TextDecoder().decode(u8.subarray(q+46,q+46+nl))]={m,cs,lo};q+=46+nl+xl+cl;
+  }
+  return async name=>{
+    const z=ent[name];if(!z)return null;
+    const ds=z.lo+30+dv.getUint16(z.lo+26,true)+dv.getUint16(z.lo+28,true),raw=u8.subarray(ds,ds+z.cs);
+    if(z.m===0)return new TextDecoder().decode(raw);
+    if(typeof DecompressionStream==='undefined')throw new Error('nods');
+    return new TextDecoder().decode(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  };
+}
+async function impXlsx(buf){
+  const get=await impUnzip(buf),wb=await get('xl/workbook.xml');if(!wb)throw new Error('fmt');
+  const shs=[...impXml(wb).getElementsByTagName('sheet')],rm={};
+  [...impXml((await get('xl/_rels/workbook.xml.rels'))||'<r/>').getElementsByTagName('Relationship')].forEach(r=>{rm[r.getAttribute('Id')]=r.getAttribute('Target')});
+  const sh=shs.find(x=>impN(x.getAttribute('name'))==='funcionarios')||shs[0];if(!sh)throw new Error('fmt');
+  const rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+  let t=(rm[rid]||'worksheets/sheet1.xml').replace(/^\//,'');const sx=await get(t.startsWith('xl/')?t:'xl/'+t);if(!sx)throw new Error('fmt');
+  const ss=await get('xl/sharedStrings.xml'),strs=[];
+  if(ss)[...impXml(ss).getElementsByTagName('si')].forEach(si=>{strs.push([...si.getElementsByTagName('t')].filter(x=>x.parentNode.nodeName!=='rPh').map(x=>x.textContent).join(''))});
+  const rows=[];
+  [...impXml(sx).getElementsByTagName('row')].forEach(r=>{
+    const a=[];let ci=0;
+    [...r.getElementsByTagName('c')].forEach(c=>{
+      const ref=c.getAttribute('r'),i=ref?impCol(ref):ci,ty=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val='';
+      if(ty==='s')val=v?(strs[+v.textContent]??''):'';
+      else if(ty==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');
+      else if(v)val=v.textContent;
+      a[i]=val;ci=i+1;
+    });
+    rows.push({n:+r.getAttribute('r')||rows.length+1,a});
+  });
+  return rows;
+}
+function impXml2003(txt){
+  const ws=[...impXml(txt).getElementsByTagName('Worksheet')],w=ws.find(x=>impN(x.getAttribute('ss:Name'))==='funcionarios')||ws[0];if(!w)throw new Error('fmt');
+  const rows=[];
+  [...w.getElementsByTagName('Row')].forEach((r,ri)=>{const a=[];let ci=0;[...r.getElementsByTagName('Cell')].forEach(c=>{const ix=c.getAttribute('ss:Index');if(ix)ci=+ix-1;const d=c.getElementsByTagName('Data')[0];a[ci]=d?d.textContent:'';ci++});rows.push({n:ri+1,a})});
+  return rows;
+}
+async function impRead(file){
+  const buf=await file.arrayBuffer(),h=new Uint8Array(buf.slice(0,4));
+  if(h[0]===0x50&&h[1]===0x4B)return impXlsx(buf);
+  if(h[0]===0xD0&&h[1]===0xCF)throw new Error('old');
+  const txt=new TextDecoder().decode(buf);if(/<Workbook/i.test(txt))return impXml2003(txt);
+  throw new Error('fmt');
+}
+const impNum=v=>{if(typeof v==='number')return v;let t=String(v??'').replace(/[R$\s]/g,'');if(!t)return 0;if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');const n=parseFloat(t);return isFinite(n)?n:0};
+const impDate=v=>{
+  const t=String(v??'').trim();if(!t)return '';
+  let m=/^(\d{4})-(\d{2})-(\d{2})/.exec(t);if(m)return m[1]+'-'+m[2]+'-'+m[3];
+  m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})/.exec(t);
+  if(m){const y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}
+  if(/^\d+(\.\d+)?$/.test(t)){const n=Math.floor(+t);if(n>20000&&n<100000)return new Date(Date.UTC(1899,11,30)+n*864e5).toISOString().slice(0,10)}
+  return '';
+};
+const impTime=v=>{
+  const t=String(v??'').trim();if(!t)return '';
+  let m=/^(\d{1,2}):(\d{2})/.exec(t);if(m)return m[1].padStart(2,'0')+':'+m[2];
+  if(/^0?\.\d+$|^0$|^\d\.\d+$/.test(t)&&+t<1){const mi=Math.round(+t*1440);return String(Math.floor(mi/60)).padStart(2,'0')+':'+String(mi%60).padStart(2,'0')}
+  return '';
+};
+const IMP_EXTRA=[['Situação','status'],['Data da rescisão','desligamento'],['Motivo da rescisão','motivoDeslig'],['Aviso prévio','aviso']];
+function impConv(c,v){
+  let t=String(v??'').trim();if(t==='—'||t==='-')t='';
+  if(c.x){
+    if(c.k==='status')return SFUNC.find(o=>impN(o)===impN(t))||'Ativo';
+    if(c.k==='desligamento')return impDate(t);
+    if(c.k==='aviso')return t||'Indenizado';
+    return t;
+  }
+  if(c.k==='gestor')return t;
+  if(c.t==='date')return impDate(t);
+  if(c.t==='time')return impTime(t);
+  if(c.t==='num')return impNum(t);
+  if(c.t==='sel'||c.t==='multi'){
+    const o=(typeof c.o==='function'?c.o():c.o).map(x=>Array.isArray(x)?x[0]:x).filter(x=>x!=='');
+    if(c.t==='multi'){if(!t||impN(t)==='nao')return 'Não';return t.split(/[,;]/).map(x=>x.trim()).filter(Boolean).map(x=>o.find(y=>impN(y)===impN(x))||x).join(', ')}
+    if(!t)return(c.req||c.blank||typeof o[0]!=='string')?'':o[0];
+    return o.find(x=>impN(x)===impN(t))||t;
+  }
+  if(c.k==='cpf'||c.k==='cnh'){const d=t.replace(/\D/g,'');return d&&d.length<11?d.padStart(11,'0'):d.slice(0,11)}
+  if(c.k==='cep'){const d=t.replace(/\D/g,'');return d.length===8?d.slice(0,5)+'-'+d.slice(5):t}
+  return t;
+}
+function impPlan(rows){
+  const hi=rows.findIndex(r=>(r.a||[]).some(x=>impN(x)==='nome completo'));
+  if(hi<0)throw new Error('head');
+  const map={};E.func.f.forEach(c=>{map[impN(c.l)]=c});IMP_EXTRA.forEach(([l,k])=>{map[impN(l)]={k,x:1}});
+  const cols=[];(rows[hi].a||[]).forEach((h,i)=>{const c=map[impN(h)];if(c)cols.push([i,c])});
+  const cpfOf=f=>String(f.cpf||'').replace(/\D/g,''),exC=new Set(),exNoC=new Set(),exAll=new Set();
+  S.func.forEach(f=>{const c=cpfOf(f),n=impN(f.nome);exAll.add(n);if(c.length===11)exC.add(c);else exNoC.add(n)});
+  const novos=[],dup=[],sem=[];let semAdm=0;
+  rows.slice(hi+1).forEach(r=>{
+    const a=r.a||[];if(!a.some(x=>String(x??'').trim()!==''))return;
+    const f={id:uid(),status:'Ativo',contrato:'CLT',dependentes:0,aviso:'Indenizado',motivoDeslig:'',salario:0};let g='';
+    cols.forEach(([i,c])=>{const v=impConv(c,a[i]);if(c.k==='gestor')g=v;else if(v!==''||!(c.k in f))f[c.k]=v});
+    f.nome=String(f.nome||'').replace(/\s+/g,' ').trim();
+    if(!f.nome){sem.push(r.n);return}
+    const cpf=cpfOf(f),nk=impN(f.nome),isDup=cpf.length===11?(exC.has(cpf)||exNoC.has(nk)):exAll.has(nk);
+    if(isDup){dup.push(f.nome);return}
+    if(cpf.length===11)exC.add(cpf);else exNoC.add(nk);exAll.add(nk);
+    if(!f.admissao){f.admissao=T;semAdm++}
+    novos.push({f,g});
+  });
+  const byN={};S.func.forEach(f=>{byN[impN(f.nome)]=f.id});novos.forEach(x=>{byN[impN(x.f.nome)]=x.f.id});
+  let semG=0;novos.forEach(x=>{if(x.g){const id=byN[impN(x.g)];if(id&&id!==x.f.id)x.f.gestor=id;else semG++}});
+  return{novos,dup,sem,semAdm,semG,cols:cols.length};
+}
+let IMP=null;
+function impShow(html){$('#cfR').innerHTML=html}
+function impPreview(pl,fname){
+  const n=pl.novos.length,li=(c,t)=>c?'<li>'+t+'</li>':'';
+  if(!n){impShow('<div class="note"><b>Nenhum funcionário novo para importar</b> em '+esc(fname)+'.</div><ul>'+li(pl.dup.length,pl.dup.length+' já cadastrado'+(pl.dup.length===1?'':'s')+' (ignorado'+(pl.dup.length===1?'':'s')+')')+li(pl.sem.length,pl.sem.length+' linha'+(pl.sem.length===1?'':'s')+' sem nome')+'</ul>');return}
+  impShow('<div class="note"><b>'+n+' funcionário'+(n===1?'':'s')+' novo'+(n===1?'':'s')+'</b> pronto'+(n===1?'':'s')+' para importar de '+esc(fname)+'.</div><ul>'
+    +li(pl.dup.length,pl.dup.length+' já cadastrado'+(pl.dup.length===1?'':'s')+' (ignorado'+(pl.dup.length===1?'':'s')+')')
+    +li(pl.sem.length,pl.sem.length+' linha'+(pl.sem.length===1?'':'s')+' sem nome (ignorada'+(pl.sem.length===1?'':'s')+')')
+    +li(pl.semAdm,pl.semAdm+' sem data de admissão (será usada a data de hoje)')
+    +li(pl.semG,pl.semG+' com gestor não encontrado (ficará sem gestor)')+'</ul>'
+    +'<div class="cfn">'+pl.novos.slice(0,12).map(x=>esc(x.f.nome)+(x.f.cargo?' <small style="color:var(--mu)">· '+esc(x.f.cargo)+'</small>':'')).join('<br>')+(n>12?'<br><small style="color:var(--mu)">e mais '+(n-12)+'…</small>':'')+'</div>'
+    +'<div class="ft"><button type="button" class="btn" data-a="cfcancel">Cancelar</button><button type="button" class="btn p" data-a="cfconfirm">Confirmar importação ('+n+')</button></div>');
+}
+$('#pwX').addEventListener('click',()=>$('#dpw').close());
+$('#pwForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('#pwI').value===CFG_PW){$('#pwI').value='';$('#pwE').hidden=true;$('#dpw').close();IMP=null;impShow('');$('#dcfg').showModal()}
+  else{$('#pwE').hidden=false;$('#pwI').value='';$('#pwI').focus()}
+});
+$('#cfF').addEventListener('change',async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  impShow('<div class="note">Lendo a planilha…</div>');IMP=null;
+  try{const pl=impPlan(await impRead(file));IMP=pl;impPreview(pl,file.name)}
+  catch(er){const m=er.message;impShow('<div class="note" style="color:var(--bd)">'+(m==='head'?'Não encontrei a coluna "Nome completo". Use a planilha no mesmo modelo do cadastro de funcionários.':m==='old'?'Este formato (.xls antigo) não é aceito. Abra no Excel e salve como .xlsx.':m==='nods'?'Este navegador não consegue ler .xlsx. Atualize o navegador e tente de novo.':'Não consegui ler o arquivo. Envie uma planilha Excel (.xlsx) no modelo do cadastro.')+'</div>')}
+  e.target.value='';
+});
 Object.assign(ACT,{
   unew:()=>usOpen(),
+  ucfg:()=>{$('#pwI').value='';$('#pwE').hidden=true;$('#dpw').showModal();setTimeout(()=>$('#pwI').focus(),30)},
+  cfimport:()=>{$('#cfF').value='';$('#cfF').click()},
+  cfclose:()=>{IMP=null;$('#dcfg').close()},
+  cfcancel:()=>{IMP=null;impShow('')},
+  cfconfirm:()=>{
+    if(!IMP||!IMP.novos.length)return;const n=IMP.novos.length;
+    IMP.novos.forEach(x=>S.func.push(x.f));IMP=null;persist('func');render();
+    impShow('<div class="note"><b>'+n+' funcionário'+(n===1?' importado':'s importados')+' com sucesso.</b></div>');toast(n+(n===1?' funcionário importado':' funcionários importados'));
+  },
   uedit:d=>usOpen(d.id),
   udel:d=>{
     const r=getU()[d.id];if(!r||d.id==='admin'||d.id===me)return;
